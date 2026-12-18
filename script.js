@@ -22,16 +22,16 @@ const bioTemplates = {
 };
 
 function generateBio() {
-  const name = document.getElementById("name").value || "Your Name";
-  const profession = document.getElementById("profession").value || "Creator";
+  const name = document.getElementById("name").value.trim() || "Your Name";
+  const profession = document.getElementById("profession").value.trim() || "Creator";
   const category = document.getElementById("category").value;
 
-  const templates = bioTemplates[category];
+  const templates = Object.hasOwn(bioTemplates, category) ? bioTemplates[category] : bioTemplates.professional;
   const randomBio = templates[Math.floor(Math.random() * templates.length)];
 
-  const finalBio = randomBio
-    .replace("{name}", name)
-    .replace("{profession}", profession);
+  const finalBio = randomBio.replace(/\{(name|profession)\}/g, (_token, field) =>
+    field === "name" ? name : profession
+  );
 
   document.getElementById("result").value = finalBio;
 }
